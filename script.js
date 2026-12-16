@@ -39,7 +39,7 @@
   if (themeButton) themeButton.addEventListener("click", () => {
     const dark = document.body.classList.toggle("dark-theme");
     themeButton.setAttribute("aria-pressed", String(dark));
-    themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeButton.setAttribute("aria-label", dark ? "Dark" : "Light");
     if (themeLabel) themeLabel.textContent = dark ? "Dark" : "Light";
     trackPrimaryAction(dark ? "enable dark theme" : "enable light theme");
   });
