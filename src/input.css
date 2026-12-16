@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "./components.css" layer(components);
+
+/* Dark mode is controlled by toggling .dark-theme on <body> in script.js. */
+@custom-variant dark (&:where(.dark-theme, .dark-theme *));
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-prodesk-blue: #0864f9;
+  --color-prodesk-sky: #18a4ff;
+  --color-prodesk-ink: #101b43;
+}
+
+@layer components {
+  .feature-grid {
+    @apply mb-6 grid gap-3.5;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .feature-card {
+    @apply rounded-[19px] border p-[18px] transition duration-200 hover:-translate-y-1;
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: 0 8px 20px rgb(28 91 176 / 0.08);
+  }
+
+  .feature-card > span {
+    @apply mb-3 grid h-11 w-11 place-items-center rounded-[13px] text-xl font-extrabold;
+    background: #dcecff;
+    color: #0864e9;
+  }
+
+  .feature-card h3 {
+    @apply mb-1.5 text-sm font-bold;
+    letter-spacing: -0.3px;
+  }
+
+  .feature-card p {
+    @apply m-0 text-xs leading-relaxed;
+    color: var(--muted);
+  }
+
+  .contact-note a {
+    @apply font-semibold underline underline-offset-4;
+    color: var(--blue);
+  }
+
+  .social-links a {
+    @apply text-[11px] font-bold;
+  }
+}
+
+@media (max-width: 1050px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-main .social-links {
+    order: 4;
+  }
+}

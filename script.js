@@ -4,6 +4,7 @@
   const navPanel = document.querySelector("#primary-navigation");
   const themeButton = document.querySelector(".theme-toggle");
   const themeLabel = document.querySelector(".theme-label");
+  const themeIcon = document.querySelector(".theme-icon");
   const year = document.querySelector("#year");
 
   function trackPrimaryAction(action) {
@@ -39,12 +40,23 @@
   if (themeButton) themeButton.addEventListener("click", () => {
     const dark = document.body.classList.toggle("dark-theme");
     themeButton.setAttribute("aria-pressed", String(dark));
-    themeButton.setAttribute("aria-label", dark ? "Dark" : "Light");
+    themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     if (themeLabel) themeLabel.textContent = dark ? "Dark" : "Light";
+    if (themeIcon) themeIcon.textContent = dark ? "☾" : "☀";
     trackPrimaryAction(dark ? "enable dark theme" : "enable light theme");
   });
 
   document.querySelectorAll('a[href="#contact"]').forEach(link =>
     link.addEventListener("click", () => trackPrimaryAction("contact CTA"))
+  );
+
+  document.querySelectorAll('a[href="#top"]').forEach(link =>
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      history.replaceState(null, "", "#top");
+      trackPrimaryAction("back to top");
+    })
   );
 })();

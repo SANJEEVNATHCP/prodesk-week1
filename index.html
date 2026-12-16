@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,63 +10,140 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top" class="antialiased">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <nav class="navbar container" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Prodesk"><span class="brand-mark">P</span><span>Prodesk</span></a>
+  <header class="site-header sticky top-0 z-[100] backdrop-blur-[18px]">
+    <nav class="navbar page-shell flex items-center justify-between" aria-label="Main navigation">
+      <a class="brand inline-flex items-center" href="#top" aria-label="Prodesk home"><span class="brand-mark grid place-items-center">P</span><span>Prodesk</span></a>
       <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="nav-panel" id="primary-navigation">
-        <ul class="nav-links">
-          <li><a href="#top" aria-current="page">Home</a></li><li><a href="#services">Services⌄</a></li><li><a href="#about">About</a></li><li><a href="#features">Features</a></li><li><a href="#contact">Contact</a></li>
+      <div class="nav-panel items-center" id="primary-navigation">
+        <ul class="nav-links flex items-center">
+          <li><a href="#top" aria-current="page">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-        <div class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
-          <a class="button button-small button-primary" href="#contact">Get Started <span>→</span></a>
+        <div class="nav-actions flex items-center">
+          <button class="theme-toggle inline-flex items-center" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light</span></button>
+          <a class="button button-small button-primary inline-flex items-center justify-center" href="#contact">Get Started <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </nav>
   </header>
+
   <main id="main">
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-icon">✦</span> Prodesk IT Solutions</p>
+    <section class="hero page-shell grid items-center" aria-labelledby="hero-title">
+      <div class="hero-copy relative">
+        <p class="eyebrow inline-flex items-center"><span class="eyebrow-icon" aria-hidden="true">✦</span> Prodesk IT Solutions</p>
         <h1 id="hero-title">Build. Automate. <span>Grow.</span></h1>
         <p class="hero-description">Modern IT solutions to streamline your workflow and boost productivity with innovation.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#services">Explore Services <span>→</span></a><a class="button button-outline" href="#features"><span class="play-icon">▶</span> Watch Demo</a></div>
-        <div class="hero-trust"><span><i class="trust-icon trust-shield">✓</i> Trusted &amp; Secure</span><span><i class="trust-icon">ϟ</i> Built for Performance</span><span><i class="trust-icon">◉</i> 24/7 Support</span></div>
+        <div class="hero-actions flex flex-wrap items-center">
+          <a class="button button-primary inline-flex items-center justify-center" href="#services">Explore Services <span aria-hidden="true">→</span></a>
+          <a class="button button-outline inline-flex items-center justify-center" href="#about">Learn More</a>
+        </div>
+        <div class="hero-trust flex flex-wrap items-center">
+          <span><i class="trust-icon trust-shield" aria-hidden="true">✓</i> Trusted &amp; Secure</span>
+          <span><i class="trust-icon" aria-hidden="true">ϟ</i> Built for Performance</span>
+          <span><i class="trust-icon" aria-hidden="true">◉</i> 24/7 Support</span>
+        </div>
       </div>
-      <div class="hero-art" role="img" aria-label="Illustration of a laptop with bright blue digital waves and technology icons">
+      <div class="hero-art relative overflow-hidden" role="img" aria-label="Illustration of a laptop with bright blue digital waves and technology icons">
         <div class="art-glow"></div>
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="tech-chip chip-ai"><span>✳</span> AI</div>
-        <div class="tech-chip chip-auto"><span>⚙</span> Automation</div>
-        <div class="tech-chip chip-data"><span>▥</span> Analytics</div>
+        <div class="tech-chip chip-ai"><span aria-hidden="true">✳</span> AI</div>
+        <div class="tech-chip chip-auto"><span aria-hidden="true">⚙</span> Automation</div>
+        <div class="tech-chip chip-data"><span aria-hidden="true">▥</span> Analytics</div>
         <div class="laptop"><div class="laptop-screen"><div class="screen-wave"></div><div class="screen-copy">Smarter<br>Automation<br><em>Brighter Future</em></div></div><div class="laptop-base"></div></div>
-        <div class="tech-chip chip-dev"><span>‹/›</span> Development</div>
-        <div class="tech-chip chip-cloud"><span>☁</span> Cloud</div>
+        <div class="tech-chip chip-dev"><span aria-hidden="true">‹/›</span> Development</div>
+        <div class="tech-chip chip-cloud"><span aria-hidden="true">☁</span> Cloud</div>
       </div>
     </section>
+
     <section class="services-section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading"><p class="section-kicker">OUR SERVICES</p><h2 id="services-title">Comprehensive <span>IT Solutions</span></h2><p>From automation to AI, we’ve got you covered.</p></div>
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon icon-blue" aria-hidden="true">⌕</div><div><h3>SEO</h3><p>Improve search visibility and help customers discover your business.</p></div><a href="#contact" class="card-arrow" aria-label="Ask about SEO">→</a></article>
-          <article class="service-card"><div class="service-icon icon-purple" aria-hidden="true">‹/›</div><div><h3>Web Development</h3><p>Responsive, accessible websites built around your business goals.</p></div><a href="#contact" class="card-arrow" aria-label="Ask about web development">→</a></article>
-          <article class="service-card"><div class="service-icon icon-green" aria-hidden="true">↗</div><div><h3>Digital Marketing</h3><p>Thoughtful digital campaigns that connect your brand with its audience.</p></div><a href="#contact" class="card-arrow" aria-label="Ask about digital marketing">→</a></article>
-        </div>     </div>
+      <div class="page-shell">
+        <div class="section-heading text-center">
+          <p class="section-kicker">OUR SERVICES</p>
+          <h2 id="services-title">Comprehensive <span>IT Solutions</span></h2>
+          <p>From automation to AI, we’ve got you covered.</p>
+        </div>
+        <div class="service-grid grid">
+          <article class="service-card relative grid transition hover:-translate-y-1.5">
+            <div class="service-icon icon-blue grid place-items-center" aria-hidden="true">⌕</div>
+            <div><h3>SEO</h3><p>Improve search visibility and help customers discover your business.</p></div>
+            <a href="#contact" class="card-arrow grid place-items-center" aria-label="Ask about SEO">→</a>
+          </article>
+          <article class="service-card relative grid transition hover:-translate-y-1.5">
+            <div class="service-icon icon-purple grid place-items-center" aria-hidden="true">‹/›</div>
+            <div><h3>Web Development</h3><p>Responsive, accessible websites built around your business goals.</p></div>
+            <a href="#contact" class="card-arrow grid place-items-center" aria-label="Ask about web development">→</a>
+          </article>
+          <article class="service-card relative grid transition hover:-translate-y-1.5">
+            <div class="service-icon icon-green grid place-items-center" aria-hidden="true">↗</div>
+            <div><h3>Digital Marketing</h3><p>Thoughtful digital campaigns that connect your brand with its audience.</p></div>
+            <a href="#contact" class="card-arrow grid place-items-center" aria-label="Ask about digital marketing">→</a>
+          </article>
+        </div>
+      </div>
     </section>
-    <section class="about-section" id="about">
-      <div class="container about-grid"><p class="section-kicker">ABOUT PRODESK</p><div><h2>Technology that moves <span>business forward.</span></h2><p>We bring practical thinking and modern technology together to help teams work smarter, create better digital experiences and make confident decisions.</p></div><div class="about-stat"><strong>01</strong><span>Ideas into impact</span></div></div>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="page-shell about-grid grid">
+        <p class="section-kicker">ABOUT PRODESK</p>
+        <div>
+          <h2 id="about-title">Technology that moves <span>business forward.</span></h2>
+          <p>We bring practical thinking and modern technology together to help teams work smarter, create better digital experiences and make confident decisions.</p>
+        </div>
+        <div class="about-stat flex"><strong>01</strong><span>Ideas into impact</span></div>
+      </div>
     </section>
-    <section class="features-section container" id="features">
-      <div class="feature-banner"><div class="bulb">✦</div><div class="feature-copy"><h2>Let’s Build Something <span>Great Together</span></h2><p>Partner with Prodesk and take your ideas to the next level.</p></div><a class="button button-white" href="#contact">Contact Us <span>→</span></a></div>
+
+    <section class="features-section page-shell" id="features" aria-labelledby="features-title">
+      <div class="section-heading text-center">
+        <p class="section-kicker">WHY PRODESK</p>
+        <h2 id="features-title">Built for <span>modern teams</span></h2>
+        <p>Practical technology, thoughtful design, and support that keeps work moving.</p>
+      </div>
+      <div class="feature-grid grid">
+        <article class="feature-card"><span aria-hidden="true">◉</span><h3>Responsive by default</h3><p>Layouts that adapt cleanly across mobile, tablet, and desktop.</p></article>
+        <article class="feature-card"><span aria-hidden="true">ϟ</span><h3>Fast and focused</h3><p>Lightweight pages with clear calls to action and no unnecessary clutter.</p></article>
+        <article class="feature-card"><span aria-hidden="true">✓</span><h3>Accessible experience</h3><p>Keyboard-friendly navigation, visible focus states, and readable contrast.</p></article>
+        <article class="feature-card"><span aria-hidden="true">✦</span><h3>Automation ready</h3><p>Digital workflows designed to reduce repetitive work and save time.</p></article>
+      </div>
+      <div class="feature-banner flex items-center">
+        <div class="bulb grid place-items-center" aria-hidden="true">✦</div>
+        <div class="feature-copy flex-1">
+          <h2>Let’s Build Something <span>Great Together</span></h2>
+          <p>Partner with Prodesk and take your ideas to the next level.</p>
+        </div>
+        <a class="button button-white inline-flex items-center justify-center" href="#contact">Contact Us <span aria-hidden="true">→</span></a>
+      </div>
     </section>
-    <section class="contact-section" id="contact"><div class="container contact-inner"><p class="section-kicker">YOUR NEXT MOVE</p><h2>Have a good idea?<br><span>Let’s make it happen.</span></h2><a class="button button-primary" href="#contact">Start a conversation <span>↗</span></a><p class="contact-note">Contact details can be added here once the official Prodesk IT channels are confirmed.</p></div></section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="page-shell contact-inner text-center">
+        <p class="section-kicker">YOUR NEXT MOVE</p>
+        <h2 id="contact-title">Have a good idea?<br><span>Let’s make it happen.</span></h2>
+        <a class="button button-primary inline-flex items-center justify-center" href="mailto:info@prodesk.in">Start a conversation <span aria-hidden="true">↗</span></a>
+        <p class="contact-note">Email us at <a href="mailto:info@prodesk.in">info@prodesk.in</a></p>
+      </div>
+    </section>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark">P</span><span>Prodesk</span></a><p>Build. Automate. Grow.</p><p class="footer-contact-note">Official social links to be added when confirmed.</p></div>
-    <div class="container footer-bottom"><span>© <span id="year">2026</span> Prodesk IT. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+    <div class="page-shell footer-main flex items-center justify-between">
+      <a class="brand footer-brand inline-flex items-center" href="#top" aria-label="Prodesk home"><span class="brand-mark grid place-items-center">P</span><span>Prodesk</span></a>
+      <p>Build. Automate. Grow.</p>
+      <div class="social-links flex" aria-label="Social media">
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎</a>
+        <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
+        <a href="mailto:info@prodesk.in" aria-label="Email Prodesk IT">✉</a>
+      </div>
+    </div>
+    <div class="page-shell footer-bottom flex items-center justify-between">
+      <span>© <span id="year">2026</span> Prodesk IT. All rights reserved.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
   </footer>
 </body>
 </html>

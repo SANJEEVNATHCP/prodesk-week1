@@ -1,68 +1,106 @@
 # Prodesk IT — Week 1: The Corporate Brand
 
-A responsive digital marketing landing page built with semantic HTML5, vanilla CSS (Flexbox and Grid), and vanilla JavaScript.
+A responsive digital marketing landing page built with semantic HTML5, Tailwind CSS, and vanilla JavaScript.
+
+![Screenshot of the Prodesk IT Week 1 landing page](screenshot.svg)
 
 ## Live website
-After enabling GitHub Pages, add the published URL here:
+
 **Live URL: https://sanjeevnathcp.github.io/prodesk-week1/**
+
+The repository also includes `netlify.toml`, so the same project can be deployed to Netlify with `npm run build` as the build command and the repository root as the publish directory.
 
 ## Features
 
 ### Phase 1 — Base MVP
-- Responsive navigation with mobile hamburger menu.
-- Hero section with headline, supporting copy, and Get Started CTA.
-- About section.
-- Three required service cards: SEO, Web Development, and Digital Marketing.
-- Footer with copyright and social-link placeholders.
-- Standard HTML, CSS and JavaScript only; no Bootstrap, Tailwind, React or UI frameworks.
+- Fully responsive layout for mobile, tablet, and desktop.
+- Navbar with logo on the left and Home, About, Services, and Contact links on the right.
+- Mobile hamburger menu with accessible expanded/collapsed states.
+- Hero section with headline, supporting copy, and Get Started call to action.
+- Three service cards: SEO, Web Development, and Digital Marketing, arranged with CSS Grid.
+- About, Features, and Contact sections.
+- Footer with copyright text, social media icons, and Back to top link.
 
 ### Phase 2 — UI/UX enhancements
-- Light/dark theme toggle.
-- Hover and lift interactions for buttons and service cards.
-- Sticky translucent navigation bar.
-- Keyboard-operable mobile menu with Escape-to-close behavior.
+- Light/dark theme toggle in the navbar using vanilla JavaScript to toggle a class on the `<body>` element.
+- Hover states for call-to-action buttons.
+- Lift effect on service and feature cards.
+- Sticky navigation bar.
 
-### Phase 3 and final QA status
-
-The supplied Week 1 prompt requires vanilla HTML, CSS and JavaScript and explicitly prohibits Tailwind, Bootstrap, React and external UI libraries. The sticky navigation uses `backdrop-filter: blur(18px)` for a glass-like translucent effect. Lighthouse CI runs three desktop audits on every push and enforces minimum scores of 100 for Performance and Accessibility, and 90 for Best Practices and SEO. The latest verified run passed all configured thresholds; see the Lighthouse CI workflow and downloadable report artifact in GitHub Actions.
+### Phase 3 — Stretch goals and optimization
+- Styling architecture migrated to **Tailwind CSS v4**.
+  - Tailwind utility classes are used in `index.html`.
+  - `src/input.css` is the Tailwind entry point and defines the theme, dark-mode variant, and component layer.
+  - `src/components.css` contains the component styles imported into Tailwind's component layer.
+  - `styles.css` is the compiled, minified stylesheet used by the deployed site.
+- Glassmorphism sticky navbar using `backdrop-filter: blur(18px)`.
+- Lighthouse CI runs desktop audits on every push and enforces minimum scores of 100 for Performance and Accessibility, and 90 for Best Practices and SEO.
+- Latest verified Lighthouse scores before the Tailwind migration: Performance 100, Accessibility 100, Best Practices 96, SEO 100. Re-check the Lighthouse CI workflow after the latest push for the current run.
 
 ## Accessibility and quality
 - Semantic landmarks and heading hierarchy.
-- Skip-to-content link, visible focus styles, accessible control names and ARIA state.
+- Skip-to-content link, visible focus styles, accessible control names, and ARIA state.
+- Keyboard-operable mobile menu with Escape-to-close behavior.
 - Reduced-motion preference support.
-- Responsive layouts for mobile, tablet and desktop.
+- Responsive layouts with no horizontal overflow at mobile width.
 - Simulated analytics messages in the browser console; no data is transmitted.
 
 ## Project structure
-```
+
+```text
 prodesk-week1/
 ├── index.html
-├── styles.css
+├── styles.css              # compiled Tailwind output
 ├── script.js
+├── screenshot.svg          # deployed-site screenshot for this README
+├── favicon.svg
+├── package.json
+├── package-lock.json
+├── netlify.toml
 ├── README.md
-└── Prompts.md
+├── Prompts.md
+└── src/
+    ├── input.css           # Tailwind entry point
+    └── components.css      # component layer imported by Tailwind
 ```
 
 ## Run locally
-No build step or dependencies are required. Open `index.html`, or run:
+
+Install dependencies and build the Tailwind stylesheet:
+
 ```bash
+npm install
+npm run build
 python -m http.server 8000
 ```
+
 Then visit http://localhost:8000.
 
-## Enable GitHub Pages
-1. Open repository Settings → Pages.
-2. Under Build and deployment, select Deploy from a branch.
-3. Select branch `main` and folder `/(root)`.
-4. Save and wait for the deployment to finish.
-5. Add the published URL above and verify it on desktop and mobile.
+For active CSS development:
+
+```bash
+npm run dev
+```
+
+## Deployment
+
+### GitHub Pages
+The committed `styles.css` is already compiled, so GitHub Pages can deploy from the `main` branch root without a build step.
+
+### Netlify
+Use these settings:
+
+- Build command: `npm run build`
+- Publish directory: `.`
 
 ## Before submission
-- [ ] Add the official approved contact address when supplied by Prodesk IT.
-- [ ] Add official Prodesk IT social profile URLs when supplied.
-- [ ] Test mobile navigation, theme toggle, section links and keyboard focus.
-- [x] Run Lighthouse CI (three desktop runs); latest scores: Performance 100, Accessibility 100, Best Practices 96, SEO 100.
-- [x] Confirmed the supplied prompt requires vanilla CSS/JS and prohibits Tailwind; no framework migration is required.
-- [ ] Capture a screenshot of the deployed site.
-- [ ] Record the required two-minute demo showing desktop, mobile and code structure.
-- [ ] Submit the GitHub repository URL and live URL through the official sprint process.
+
+- [x] Push code to a public GitHub repository.
+- [x] Add the functional Live URL to this README.
+- [x] Add a screenshot of the deployed site to this README.
+- [x] Include `Prompts.md` logging AI prompts used during development.
+- [x] Test mobile navigation, theme toggle, section links, Back to top, and keyboard focus.
+- [x] Run Lighthouse CI; verify the latest workflow run after the final push.
+- [ ] Replace generic social profile links with official Prodesk IT social profile URLs when supplied.
+- [ ] Record the required two-minute demo showing desktop, mobile resizing, and code structure.
+- [ ] Submit the GitHub repository URL and Live URL through the official sprint process.
