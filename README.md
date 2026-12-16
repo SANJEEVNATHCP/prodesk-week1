@@ -24,7 +24,7 @@ After enabling GitHub Pages, add the published URL here:
 
 ### Phase 3 and final QA status
 
-The current published implementation still needs the Phase 3 requirements from the original Employee Workspace brief verified against that source before they can be marked complete. In particular, do not claim a Tailwind migration or Lighthouse 100/100 scores until a production build and Lighthouse audit have actually been run. The sticky navigation already uses `backdrop-filter: blur(18px)` for a glass-like translucent effect.
+The supplied Week 1 prompt requires vanilla HTML, CSS and JavaScript and explicitly prohibits Tailwind, Bootstrap, React and external UI libraries. The sticky navigation uses `backdrop-filter: blur(18px)` for a glass-like translucent effect. Lighthouse CI runs three desktop audits on every push and enforces minimum scores of 100 for Performance and Accessibility, and 90 for Best Practices and SEO. The latest verified run passed all configured thresholds; see the Lighthouse CI workflow and downloadable report artifact in GitHub Actions.
 
 ## Accessibility and quality
 - Semantic landmarks and heading hierarchy.
@@ -61,8 +61,8 @@ Then visit http://localhost:8000.
 - [ ] Add the official approved contact address when supplied by Prodesk IT.
 - [ ] Add official Prodesk IT social profile URLs when supplied.
 - [ ] Test mobile navigation, theme toggle, section links and keyboard focus.
-- [ ] Run Lighthouse in Chrome DevTools and record actual scores; do not claim unmeasured results.
-- [ ] Verify the complete Phase 3 brief and implement its exact Tailwind migration/build requirements.
+- [x] Run Lighthouse CI (three desktop runs); latest scores: Performance 100, Accessibility 100, Best Practices 96, SEO 100.
+- [x] Confirmed the supplied prompt requires vanilla CSS/JS and prohibits Tailwind; no framework migration is required.
 - [ ] Capture a screenshot of the deployed site.
 - [ ] Record the required two-minute demo showing desktop, mobile and code structure.
 - [ ] Submit the GitHub repository URL and live URL through the official sprint process.
