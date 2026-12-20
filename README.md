@@ -170,7 +170,7 @@ Open **http://localhost:8000/cash-flow/**. You can also open `cash-flow/index.ht
 - [ ] Cross the 10% remaining threshold; verify the banner and transition-only alert.
 - [ ] Check responsive behavior at desktop, tablet, and mobile widths.
 
-**Verification status:** The Sprint 02 files have been added to the repository. The checklist above is a test plan, not a claim that browser-based tests have passed. External CDN and Frankfurter functionality still needs to be verified in a browser with internet access.
+**Verification status:** The Sprint 02 JavaScript passed a syntax parse check, and all 27 JavaScript ID selectors were checked against the HTML (no missing IDs). The application has not yet been run in a real browser here, so interactive workflows, responsive behavior, browser console output, external CDNs, PDF generation, LocalStorage behavior, and live Frankfurter requests remain to be manually verified. The checklist above is a test plan, not a claim that those browser tests have passed.
 
 ## Deploy Sprint 02 on Netlify
 
