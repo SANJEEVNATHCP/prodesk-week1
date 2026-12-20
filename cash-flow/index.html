@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cash-Flow personal salary and expense tracker.">
+  <meta name="theme-color" content="#f4f8f5">
+  <title>Cash-Flow — Salary & Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Cash-Flow home"><span class="brand-icon" aria-hidden="true">↗</span><span>CASH<span class="brand-dash">-</span>FLOW</span></a>
+    <span class="topbar-note"><span class="status-dot"></span> Your money, in focus</span>
+  </header>
+
+  <main class="page-wrap">
+    <section class="welcome">
+      <div><p class="eyebrow">PERSONAL FINANCE</p><h1>Good money habits <span>start here.</span></h1><p class="welcome-copy">Keep track of what comes in, what goes out, and what stays with you.</p></div>
+      <div class="month-chip"><span aria-hidden="true">◷</span><span id="current-month">Monthly overview</span></div>
+    </section>
+
+    <section class="salary-panel panel" aria-labelledby="salary-heading">
+      <div class="salary-copy"><span class="section-icon" aria-hidden="true">₹</span><div><h2 id="salary-heading">Monthly salary</h2><p>Set your take-home salary for this month.</p></div></div>
+      <form id="salary-form" class="salary-form" novalidate>
+        <label class="sr-only" for="salary-input">Monthly salary in Indian rupees</label>
+        <span class="currency-prefix">₹</span><input id="salary-input" name="salary" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Enter salary" aria-describedby="salary-error">
+        <button class="button button-dark" type="submit">Save salary</button>
+      </form>
+      <p class="field-error" id="salary-error" role="alert"></p>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card"><div class="summary-top"><span>Total salary</span><span class="summary-symbol salary-symbol" aria-hidden="true">₹</span></div><p class="summary-value" id="total-salary">₹0.00</p><p class="summary-foot">Monthly income</p></article>
+      <article class="summary-card"><div class="summary-top"><span>Total expenses</span><span class="summary-symbol expense-symbol" aria-hidden="true">↘</span></div><p class="summary-value" id="total-expenses">₹0.00</p><p class="summary-foot">Money spent this month</p></article>
+      <article class="summary-card balance-card"><div class="summary-top"><span>Remaining balance</span><span class="summary-symbol balance-symbol" aria-hidden="true">✓</span></div><p class="summary-value" id="remaining-balance">₹0.00</p><p class="summary-foot" id="balance-foot">Available to use</p></article>
+    </section>
+
+    <section id="low-balance-banner" class="warning-banner" role="status" aria-live="polite" hidden><span class="warning-icon" aria-hidden="true">!</span><div><strong>Low balance warning</strong><p id="warning-message">Less than 10% of your salary remains.</p></div></section>
+
+    <div class="content-grid">
+      <section class="panel expense-panel" aria-labelledby="expense-heading">
+        <div class="panel-heading"><div><p class="eyebrow">SPENDING</p><h2 id="expense-heading">Add an expense</h2></div><span class="heading-mark" aria-hidden="true">＋</span></div>
+        <form id="expense-form" class="expense-form" novalidate>
+          <div class="form-field"><label for="expense-name">Expense name</label><input id="expense-name" name="expenseName" type="text" maxlength="70" placeholder="e.g. Groceries" autocomplete="off" aria-describedby="expense-name-error"></div>
+          <p class="field-error" id="expense-name-error" role="alert"></p>
+          <div class="form-field"><label for="expense-amount">Amount</label><div class="amount-input"><span>₹</span><input id="expense-amount" name="expenseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" aria-describedby="expense-amount-error"></div></div>
+          <p class="field-error" id="expense-amount-error" role="alert"></p>
+          <button class="button button-green button-full" type="submit">Add expense <span aria-hidden="true">＋</span></button>
+        </form>
+        <div class="list-heading"><h3>Recent expenses</h3><span id="expense-count">0 items</span></div>
+        <div id="expense-list" class="expense-list" aria-live="polite"><div class="empty-state"><span aria-hidden="true">▤</span><p>No expenses yet</p><small>Your added expenses will appear here.</small></div></div>
+      </section>
+
+      <div class="right-column">
+        <section class="panel chart-panel" aria-labelledby="chart-heading">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR BREAKDOWN</p><h2 id="chart-heading">Where it goes</h2></div><span class="heading-mark" aria-hidden="true">◔</span></div>
+          <div class="chart-wrap"><canvas id="expense-chart" role="img" aria-label="Pie chart comparing remaining balance and total expenses"></canvas><p id="chart-message" class="chart-message">Add your salary and expenses to see your breakdown.</p></div>
+          <div class="chart-legend"><span><i class="legend-dot remaining-dot"></i>Remaining</span><span><i class="legend-dot expense-dot"></i>Expenses</span></div>
+        </section>
+
+        <section class="panel currency-panel" aria-labelledby="currency-heading">
+          <div class="panel-heading"><div><p class="eyebrow">QUICK TOOL</p><h2 id="currency-heading">Currency converter</h2></div><span class="heading-mark" aria-hidden="true">⇄</span></div>
+          <form id="currency-form" class="currency-form">
+            <label for="conversion-amount">Amount</label><input id="conversion-amount" type="number" min="0" step="any" value="1" required>
+            <div class="currency-selects"><div><label for="from-currency">From</label><select id="from-currency"><option>USD</option><option selected>INR</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>SGD</option><option>CHF</option></select></div><span class="swap-mark" aria-hidden="true">→</span><div><label for="to-currency">To</label><select id="to-currency"><option selected>USD</option><option>INR</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>JPY</option><option>SGD</option><option>CHF</option></select></div></div>
+            <button class="button button-outline button-full" type="submit">Convert currency</button>
+          </form>
+          <p id="conversion-status" class="conversion-status" role="status" aria-live="polite">Rates supplied by Frankfurter. Internet connection required.</p>
+          <p id="conversion-result" class="conversion-result" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="report-row panel"><div><p class="eyebrow">TAKE IT WITH YOU</p><h2>Monthly report</h2><p>Download a PDF summary with your salary and every recorded expense.</p></div><button id="export-pdf" class="button button-dark" type="button">↓ Export PDF</button></section>
+    <footer class="footer"><span>© <span id="year"></span> CASH-FLOW</span><span>Your financial overview stays in this browser.</span></footer>
+  </main>
+</body>
+</html>
