@@ -264,10 +264,10 @@
     y += 12;
     pdf.setFontSize(11);
     pdf.setTextColor(40, 55, 45);
-    pdf.text("Total salary: " + money.format(state.salary), 16, y); y += 8;
-    pdf.text("Total expenses: " + money.format(expenses), 16, y); y += 8;
+    pdf.text("Total salary: INR " + state.salary.toLocaleString("en-IN", { maximumFractionDigits: 2 }), 16, y); y += 8;
+    pdf.text("Total expenses: INR " + expenses.toLocaleString("en-IN", { maximumFractionDigits: 2 }), 16, y); y += 8;
     pdf.setFont("helvetica", "bold");
-    pdf.text("Remaining balance: " + money.format(remaining), 16, y); y += 14;
+    pdf.text("Remaining balance: INR " + remaining.toLocaleString("en-IN", { maximumFractionDigits: 2 }), 16, y); y += 14;
     pdf.setFontSize(13);
     pdf.text("Expense details", 16, y); y += 9;
     pdf.setFont("helvetica", "bold");
