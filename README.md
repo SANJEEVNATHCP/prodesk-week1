@@ -174,9 +174,10 @@ Open **http://localhost:8000/cash-flow/**. You can also open `cash-flow/index.ht
 
 ## Deploy Sprint 02 on Netlify
 
-Create a separate Netlify site connected to this same GitHub repository so Sprint 01 deployment remains independent. Configure the Sprint 02 site with:
+Create a **separate Netlify site** connected to this same GitHub repository so Sprint 01 deployment remains independent. Because the repository root has its own Sprint 01 Netlify configuration, set the Sprint 02 site's **Configuration file path** to `cash-flow/netlify.toml`.
 
-- Base directory: `cash-flow`
+- Configuration file path: `cash-flow/netlify.toml`
+- Base directory: `cash-flow` (also declared in that config)
 - Build command: leave blank (static HTML/CSS/JS; no build step)
 - Publish directory: `.`
 
