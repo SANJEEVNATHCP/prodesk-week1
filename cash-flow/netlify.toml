@@ -1,0 +1,1 @@
+[build]\n  base = "cash-flow"\n  command = ""\n  publish = "."\n
