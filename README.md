@@ -104,3 +104,80 @@ Use these settings:
 - [ ] Replace generic social profile links with official Prodesk IT social profile URLs when supplied.
 - [ ] Record the required two-minute demo showing desktop, mobile resizing, and code structure.
 - [ ] Submit the GitHub repository URL and Live URL through the official sprint process.
+
+
+---
+
+# Sprint 02 — CASH-FLOW Salary & Expense Tracker
+
+A standalone personal-finance dashboard built inside `cash-flow/`. Sprint 01 remains at the repository root and its files are not replaced by Sprint 02.
+
+## Sprint 02 technology stack
+
+- HTML5, CSS3, and Vanilla JavaScript (no frontend framework)
+- Browser LocalStorage for salary and expense persistence
+- Chart.js (CDN) for the expense/remaining-balance pie chart
+- jsPDF (CDN) for downloadable monthly reports
+- Frankfurter API for live currency conversion (no API key)
+
+## Sprint 02 features
+
+- Set and update a non-negative monthly salary.
+- Add and delete named expenses with input validation.
+- Automatically calculate salary, total expenses, and remaining balance (including negative balances).
+- Persist data across refreshes with LocalStorage.
+- Safely render user-entered expense names with DOM text nodes.
+- Update the pie chart without passing negative values to Chart.js.
+- Export a PDF report with the salary summary and full expense list.
+- Convert between currencies supported by Frankfurter, with loading and error states.
+- Show a low-balance banner and a one-time alert when the balance first drops below 10%.
+- Responsive desktop, tablet, and mobile layouts.
+
+## Sprint 02 folder structure
+
+```text
+prodesk-week1/
+├── index.html                 # Sprint 01 — unchanged by Sprint 02
+├── styles.css                 # Sprint 01
+├── script.js                  # Sprint 01
+├── Prompts.md
+├── README.md
+└── cash-flow/
+    ├── index.html
+    ├── styles.css
+    └── script.js
+```
+
+## Run Sprint 02 locally
+
+From the repository root, start a static server:
+
+```bash
+python -m http.server 8000
+```
+
+Open **http://localhost:8000/cash-flow/**. You can also open `cash-flow/index.html` directly, but using a local server is recommended for consistent browser behavior.
+
+## Sprint 02 testing checklist
+
+- [ ] Save a valid salary; verify empty and negative inputs are rejected.
+- [ ] Add expenses; verify empty names, empty amounts, zero and negative amounts are rejected.
+- [ ] Add multiple expenses and delete one; verify all totals and the chart update.
+- [ ] Refresh; verify salary and expenses are restored from LocalStorage.
+- [ ] Set expenses above salary; verify the negative balance is shown and the chart remains valid.
+- [ ] Export a PDF and inspect the salary, balance, and complete expense list.
+- [ ] Convert supported currency pairs while online; test unavailable/network error handling.
+- [ ] Cross the 10% remaining threshold; verify the banner and transition-only alert.
+- [ ] Check responsive behavior at desktop, tablet, and mobile widths.
+
+**Verification status:** The Sprint 02 files have been added to the repository. The checklist above is a test plan, not a claim that browser-based tests have passed. External CDN and Frankfurter functionality still needs to be verified in a browser with internet access.
+
+## Deploy Sprint 02 on Netlify
+
+Create a separate Netlify site connected to this same GitHub repository so Sprint 01 deployment remains independent. Configure the Sprint 02 site with:
+
+- Base directory: `cash-flow`
+- Build command: leave blank (static HTML/CSS/JS; no build step)
+- Publish directory: `.`
+
+Deploy. Netlify should publish the contents of `cash-flow/` as the site root. Do not change the existing Sprint 01 site's settings.
