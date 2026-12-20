@@ -28,3 +28,45 @@ This file records AI assistance used to create the initial implementation. Revie
 
 ## Human review required
 Before submission, verify all behavior, replace generic social profile links only with approved official Prodesk IT URLs, verify the latest Lighthouse CI run after the final push, and record the required two-minute demo video showing desktop, mobile resizing, and code structure.
+
+---
+
+# AI Prompt Log — Sprint 02: CASH-FLOW
+
+## Prompt 1 — Plan the finance dashboard
+"Build a personal salary and expense tracker called CASH-FLOW using only HTML5, CSS3 and Vanilla JavaScript. Keep it in a separate cash-flow folder and do not modify the existing Sprint 01 files."
+
+## Prompt 2 — Implement core salary and expense workflows
+"Create salary and expense forms with validation, dynamic expense rendering, delete actions, and live total/remaining balance calculations. Support negative remaining balances when expenses exceed salary."
+
+## Prompt 3 — Add persistence and visualization
+"Persist salary and the expenses array in LocalStorage using JSON serialization. Restore them on page load. Add a Chart.js pie chart and handle zero/negative remaining balances safely without sending negative values to the chart."
+
+## Prompt 4 — Add report export and currency conversion
+"Use jsPDF from a CDN to export the salary summary and complete expense list. Use the Frankfurter API for currency conversion, with loading and error states and no hardcoded rates."
+
+## Prompt 5 — Add low-balance alert and responsive UI
+"Show a low-balance banner when remaining balance falls below 10% of salary. Trigger an alert only when entering that state, not on every render. Build a responsive finance dashboard with accessible labels and keyboard-friendly controls."
+
+## Features generated in Sprint 02
+- Monthly salary input and validation.
+- Expense creation, safe text rendering, deletion, and dynamic list.
+- Total expense and remaining balance calculations.
+- LocalStorage save/restore.
+- Chart.js pie visualization with safe handling for negative balances.
+- jsPDF monthly report export.
+- Frankfurter currency conversion.
+- Low-balance banner and transition-only alert.
+- Responsive layout and accessible form labels.
+
+## Manual changes / review notes
+- Sprint 02 was placed in `cash-flow/`; root Sprint 01 files were not overwritten.
+- The application uses plain HTML, CSS, and JavaScript; Chart.js and jsPDF are loaded as CDN libraries as requested.
+- User-entered expense names are rendered with `textContent`, not interpolated into `innerHTML`.
+- Currency conversion uses the Frankfurter endpoint and does not embed exchange rates.
+- The PDF report uses the current browser date and the full in-memory expense list.
+
+## Testing and verification notes
+- Repository file creation completed.
+- Browser-based functional, responsive, CDN, PDF, and API tests have not yet been run in this environment.
+- Follow the Sprint 02 testing checklist in README.md and update this section only after performing those tests.
